@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26364a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="きょうの30分"><link rel="apple-touch-icon" href="icon.png"><title>きょうの30分 ── 自宅・自重</title><style>
+:root{ --navy:#26364a; --ink:#1d2530; --sub:#5b6875; --line:#c7cfd8; --acc:#c0592c;
+       --tint:#f6efe8; --tintA:#eaf1f6; --go:#2f7d55; }
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html{ font-size:16px; }
+body{ font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif; color:var(--ink);
+      background:#fbfbf8; line-height:1.5; }
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+h1{ font-size:1.4rem; color:var(--navy); letter-spacing:.03em; }
+.lead{ font-size:.8rem; color:var(--sub); margin:4px 0 14px; padding-bottom:12px;
+       border-bottom:3px solid var(--navy); }
+.stats{ display:flex; gap:8px; margin-bottom:14px; }
+.stats div{ flex:1; background:#fff; border:1px solid var(--line); border-top:3px solid var(--acc);
+            border-radius:6px; text-align:center; padding:8px 4px; }
+.stats dt{ font-size:.66rem; color:var(--sub); }
+.stats dd{ font-size:1.15rem; font-weight:bold; color:var(--navy); }
+.stats dd small{ font-size:.7rem; font-weight:normal; }
+.sec{ font-size:.8rem; font-weight:bold; color:var(--navy); margin:16px 0 6px; }
+.choice{ display:flex; gap:8px; }
+.choice button{ flex:1; background:#fff; border:2px solid var(--line); border-radius:8px;
+  padding:10px 6px; font:inherit; font-size:.85rem; cursor:pointer; position:relative; text-align:center; }
+.choice button b{ display:block; font-size:1rem; color:var(--navy); }
+.choice button span{ font-size:.68rem; color:var(--sub); }
+.choice button.on{ border-color:var(--navy); background:var(--tintA); }
+.choice button .rec{ position:absolute; top:-9px; right:8px; background:var(--acc); color:#fff;
+  font-size:.6rem; padding:1px 7px; border-radius:8px; }
+.big{ display:block; width:100%; margin-top:18px; background:var(--navy); color:#fff; border:0;
+  border-radius:10px; padding:16px; font:inherit; font-size:1.1rem; font-weight:bold;
+  letter-spacing:.06em; cursor:pointer; }
+.big:active{ opacity:.85; }
+.ghostbtn{ display:block; width:100%; margin-top:10px; background:none; border:1px solid var(--line);
+  border-radius:10px; padding:10px; font:inherit; font-size:.85rem; color:var(--sub); cursor:pointer; }
+/* セッション画面 */
+.top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+.top .where{ font-size:.8rem; color:var(--sub); }
+.top .where b{ color:var(--navy); }
+.top a{ font-size:.8rem; color:var(--sub); text-decoration:none; }
+.dots{ display:flex; gap:5px; margin-bottom:14px; }
+.dots i{ flex:1; height:5px; border-radius:3px; background:var(--line); }
+.dots i.done{ background:var(--go); }
+.dots i.now{ background:var(--acc); }
+.stage{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 16px;
+        text-align:center; }
+.stage .figbox svg{ width:100%; max-width:340px; height:180px; }
+.stage h2{ font-size:1.25rem; color:var(--navy); margin:4px 0 2px; }
+.stage .vol{ font-size:1.05rem; font-weight:bold; color:var(--acc); }
+.stage .cue{ font-size:.82rem; color:var(--sub); margin-top:8px; border-top:1px dashed var(--line);
+             padding-top:8px; text-align:left; }
+.ring{ position:relative; width:150px; height:150px; margin:6px auto; }
+.ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.ring .t{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+          justify-content:center; }
+.ring .t b{ font-size:2rem; color:var(--navy); line-height:1.1; }
+.ring .t span{ font-size:.7rem; color:var(--sub); }
+.next{ font-size:.8rem; color:var(--sub); margin-top:8px; }
+.next b{ color:var(--navy); }
+.mini svg{ display:block; height:96px; width:auto; max-width:240px; margin:4px auto 0; }
+.donebox{ text-align:center; padding:26px 0 8px; }
+.donebox .mark{ font-size:3rem; }
+.donebox h2{ color:var(--navy); margin:6px 0; }
+.donebox p{ font-size:.85rem; color:var(--sub); }
+/* 一覧 */
+h3.band{ font-size:.9rem; color:#fff; background:var(--navy); padding:6px 12px; margin:22px 0 10px;
+         letter-spacing:.06em; }
+h3.band small{ font-weight:normal; font-size:.68rem; opacity:.85; margin-left:8px; }
+.grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.card{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.card .h{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.card b{ font-size:.9rem; color:var(--navy); }
+.card .v{ font-size:.85rem; font-weight:bold; color:var(--acc); white-space:nowrap; }
+.card svg{ width:100%; height:104px; display:block; margin:2px 0; }
+.card p{ font-size:.72rem; color:var(--sub); border-top:1px dashed var(--line); padding-top:5px; }
+.note{ background:var(--tint); border-left:4px solid var(--acc); padding:9px 12px;
+       font-size:.76rem; margin-top:18px; }
+.note b{ color:var(--acc); }
+[hidden]{ display:none !important; }
+</style></head><body><div class="wrap"><div id="home"><h1>きょうの30分</h1><div class="lead">タップで進む自宅トレ。ぜんぶ終わると記録が残る（このブラウザに保存・通信なし）</div><dl class="stats"><div><dt>前回</dt><dd id="st-last">—</dd></div><div><dt>今週</dt><dd id="st-week">0</dd></div><div><dt>累計</dt><dd id="st-total">0</dd></div></dl><div class="sec">① きょうはどっち？</div><div class="choice"><button id="rtA"><span class="rec" hidden>きょうはこっち</span><b>A</b><span>下半身＋押す</span></button><button id="rtB"><span class="rec" hidden>きょうはこっち</span><b>B</b><span>引く＋体の後ろ側</span></button></div><div class="sec">② 何周まわす？</div><div class="choice"><button id="rd2"><b>2周</b><span>約25分（第1〜4週）</span></button><button id="rd3"><b>3周</b><span>約29分（第5週〜）</span></button></div><button class="big" id="start">▶ はじめる</button></div><div id="session" hidden><div class="top"><span class="where" id="where"></span><a href="#" id="quit">× 中断</a></div><div class="dots" id="dots"></div><div class="stage" id="stage"></div></div><div id="list"><h3 class="band">ルーティン A ── 下半身＋押す<small>実際のテンポで動く</small></h3><div class="grid"><div class="card"><div class="h"><b>スクワット</b><span class="v">12回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="57" cy="10" r="6" fill="#26364a" stroke="none"><animate attributeName="cx" values="57;52;52;57;57" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="10;17;17;10;10" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M57,16 L57,31" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M57,16 L57,31;M52,23 L43,34;M52,23 L43,34;M57,16 L57,31;M57,16 L57,31" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M57,31 L56,40" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M57,31 L56,40;M43,34 L58,38;M43,34 L58,38;M57,31 L56,40;M57,31 L56,40" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M56,40 L56,50" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M56,40 L56,50;M58,38 L56,50;M58,38 L56,50;M56,40 L56,50;M56,40 L56,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M57,20 L65,24" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M57,20 L65,24;M50,27 L66,29;M50,27 L66,29;M57,20 L65,24;M57,20 L65,24" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>膝から曲げず、お尻を後ろへ。下ろす3秒・上げる1秒</p></div><div class="card"><div class="h"><b>プッシュアップ</b><span class="v">8〜12回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="70" cy="23" r="5.5" fill="#26364a" stroke="none"><animate attributeName="cx" values="70;70;70;70;70" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="23;33;33;23;23" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M65,26 L45,33 L25,40" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M65,26 L45,33 L25,40;M65,36 L45,41 L25,45;M65,36 L45,41 L25,45;M65,26 L45,33 L25,40;M65,26 L45,33 L25,40" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M63,27 L63,38 L63,50" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M63,27 L63,38 L63,50;M63,37 L54,44 L63,50;M63,37 L54,44 L63,50;M63,27 L63,38 L63,50;M63,27 L63,38 L63,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M25,40 L20,45 L15,50" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M25,40 L20,45 L15,50;M25,45 L20,47 L15,50;M25,45 L20,47 L15,50;M25,40 L20,45 L15,50;M25,40 L20,45 L15,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>頭からかかとまで一直線。きつければ壁に手をつく</p></div><div class="card"><div class="h"><b>ヒップリフト</b><span class="v">15回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="13" cy="45" r="5" fill="#26364a" stroke="none"/><path d="M19,46 L40,46" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M19,46 L40,46;M19,46 L42,32;M19,46 L42,32;M19,46 L40,46;M19,46 L40,46" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M40,46 L54,36" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M40,46 L54,36;M42,32 L54,36;M42,32 L54,36;M40,46 L54,36;M40,46 L54,36" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M54,36 L57,50" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M54,36 L57,50;M54,36 L57,50;M54,36 L57,50;M54,36 L57,50;M54,36 L57,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>お尻を締めて上げ、上で1秒止める。腰で上げない</p></div><div class="card"><div class="h"><b>マウンテンクライマー</b><span class="v">30秒</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="72" cy="24" r="5.5" fill="#26364a" stroke="none"/><path d="M66,27 L47,33 L28,39" stroke="#26364a" stroke-width="4.2"/><path d="M64,29 L64,50" stroke="#26364a" stroke-width="3.2"/><path d="M28,40 L21,45 L16,50" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M28,40 L21,45 L16,50;M28,40 L42,44 L44,34;M28,40 L21,45 L16,50" dur="0.9s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path><path d="M30,40 L44,44 L46,34" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M30,40 L44,44 L46,34;M30,40 L23,45 L18,50;M30,40 L44,44 L46,34" dur="0.9s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path></svg><p>お尻を跳ねさせず、膝を胸へ交互に。呼吸を止めない</p></div><div class="card"><div class="h"><b>プランク</b><span class="v">30秒</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="72" cy="32" r="5.5" fill="#26364a" stroke="none"/><path d="M66,35 L44,39 L22,43" stroke="#26364a" stroke-width="4.2"/><path d="M64,36 L60,50" stroke="#26364a" stroke-width="3.2"/><path d="M60,50 L72,50" stroke="#26364a" stroke-width="3.2"/><path d="M22,43 L17,47 L12,50" stroke="#26364a" stroke-width="3.2"/></svg><p>一直線をキープ。息を吐き続ける</p></div></div><h3 class="band">ルーティン B ── 引く＋体の後ろ側</h3><div class="grid"><div class="card"><div class="h"><b>スプリットスクワット</b><span class="v">左右 各10回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="46" cy="10" r="6" fill="#26364a" stroke="none"><animate attributeName="cx" values="46;46;46;46;46" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="10;18;18;10;10" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M46,16 L46,30" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M46,16 L46,30;M46,24 L46,35;M46,24 L46,35;M46,16 L46,30;M46,16 L46,30" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M46,30 L58,40 L58,50" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M46,30 L58,40 L58,50;M46,35 L60,42 L60,50;M46,35 L60,42 L60,50;M46,30 L58,40 L58,50;M46,30 L58,40 L58,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M46,30 L34,40 L30,50" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M46,30 L34,40 L30,50;M46,35 L37,46 L31,50;M46,35 L37,46 L31,50;M46,30 L34,40 L30,50;M46,30 L34,40 L30,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>その場で真下へ沈む。ふらつくなら壁に指を添える</p></div><div class="card"><div class="h"><b>うつ伏せロウ</b><span class="v">12回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="66" cy="45" r="5" fill="#26364a" stroke="none"><animate attributeName="cx" values="66;64;64;66;66" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="45;37;37;45;45" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M61,46 L44,47" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M61,46 L44,47;M59,39 L44,46;M59,39 L44,46;M61,46 L44,47;M61,46 L44,47" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M44,47 L28,48 L14,49" stroke="#26364a" stroke-width="3.2"/><path d="M60,45 L70,45 L80,46" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M60,45 L70,45 L80,46;M58,40 L52,44 L46,40;M58,40 L52,44 L46,40;M60,45 L70,45 L80,46;M60,45 L70,45 L80,46" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>うつ伏せで腕を前へ。肘を腰へ引き肩甲骨を寄せ、胸を浮かせて2秒</p></div><div class="card"><div class="h"><b>ヒップヒンジ</b><span class="v">12回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="52" cy="11" r="6" fill="#26364a" stroke="none"><animate attributeName="cx" values="52;30;30;52;52" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="11;19;19;11;11" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M52,17 L52,30" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M52,17 L52,30;M35,22 L58,29;M35,22 L58,29;M52,17 L52,30;M52,17 L52,30" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M52,30 L52,50" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M52,30 L52,50;M58,29 L58,50;M58,29 L58,50;M52,30 L52,50;M52,30 L52,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>背中まっすぐのまま、お尻を後ろへ。もも裏が張ったら戻す</p></div><div class="card"><div class="h"><b>パイクプッシュアップ</b><span class="v">8〜10回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="31" cy="40" r="5.5" fill="#26364a" stroke="none"><animate attributeName="cx" values="31;27;27;31;31" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/><animate attributeName="cy" values="40;46;46;40;40" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></circle><path d="M50,14 L39,32 L28,50" stroke="#c0592c" stroke-width="3.2"><animate attributeName="d" values="M50,14 L39,32 L28,50;M50,18 L36,33 L28,50;M50,18 L36,33 L28,50;M50,14 L39,32 L28,50;M50,14 L39,32 L28,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M50,14 L61,32 L72,50" stroke="#26364a" stroke-width="4.2"><animate attributeName="d" values="M50,14 L61,32 L72,50;M50,18 L61,34 L72,50;M50,18 L61,34 L72,50;M50,14 L61,32 L72,50;M50,14 L61,32 L72,50" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>お尻を高く上げ「く」の字で、頭を床へ近づける</p></div><div class="card"><div class="h"><b>デッドバグ</b><span class="v">左右 各8回</span></div><svg viewBox="10 3 74 50" fill="none" stroke="#26364a" stroke-linecap="round" stroke-linejoin="round"><path d="M6,50 H84" stroke="#c7cfd8" stroke-width="3.2"/><circle cx="22" cy="44" r="5" fill="#26364a" stroke="none"/><path d="M28,44 L58,44" stroke="#c0592c" stroke-width="4.2"/><path d="M40,44 L40,34 L40,26" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M40,44 L40,34 L40,26;M40,44 L31,37 L23,31;M40,44 L31,37 L23,31;M40,44 L40,34 L40,26;M40,44 L40,34 L40,26" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path><path d="M58,44 L58,32 L70,32" stroke="#26364a" stroke-width="3.2"><animate attributeName="d" values="M58,44 L58,32 L70,32;M58,44 L68,44 L79,45;M58,44 L68,44 L79,45;M58,44 L58,32 L70,32;M58,44 L58,32 L70,32" dur="3.4s" repeatCount="indefinite" keyTimes="0;0.45;0.6;0.8;1" calcMode="spline" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1"/></path></svg><p>腰を床に押しつけたまま、対角の手足をゆっくり伸ばす</p></div></div><div class="note"><b>見るところは「どこが動かないか」。</b>プッシュアップとマウンテンクライマーは体幹が動かず手足だけが動く。ヒップヒンジは背中がまっすぐのまま。デッドバグは腰が床から離れない。動いてはいけない所が動くと、狙った筋肉から負荷が逃げる。</div></div></div><script>const EXD={"squat": {"name": "スクワット", "vol": "12回", "secs": 0, "cue": "膝から曲げず、お尻を後ろへ。下ろす3秒・上げる1秒"}, "pushup": {"name": "プッシュアップ", "vol": "8〜12回", "secs": 0, "cue": "頭からかかとまで一直線。きつければ壁に手をつく"}, "hiplift": {"name": "ヒップリフト", "vol": "15回", "secs": 0, "cue": "お尻を締めて上げ、上で1秒止める。腰で上げない"}, "mountain": {"name": "マウンテンクライマー", "vol": "30秒", "secs": 30, "cue": "お尻を跳ねさせず、膝を胸へ交互に。呼吸を止めない"}, "plank": {"name": "プランク", "vol": "30秒", "secs": 30, "cue": "一直線をキープ。息を吐き続ける"}, "split": {"name": "スプリットスクワット", "vol": "左右 各10回", "secs": 0, "cue": "その場で真下へ沈む。ふらつくなら壁に指を添える"}, "row": {"name": "うつ伏せロウ", "vol": "12回", "secs": 0, "cue": "うつ伏せで腕を前へ。肘を腰へ引き肩甲骨を寄せ、胸を浮かせて2秒"}, "hinge": {"name": "ヒップヒンジ", "vol": "12回", "secs": 0, "cue": "背中まっすぐのまま、お尻を後ろへ。もも裏が張ったら戻す"}, "pike": {"name": "パイクプッシュアップ", "vol": "8〜10回", "secs": 0, "cue": "お尻を高く上げ「く」の字で、頭を床へ近づける"}, "deadbug": {"name": "デッドバグ", "vol": "左右 各8回", "secs": 0, "cue": "腰を床に押しつけたまま、対角の手足をゆっくり伸ばす"}};const ORDER={A:["squat", "pushup", "hiplift", "mountain", "plank"],B:["split", "row", "hinge", "pike", "deadbug"]};const SVGS={"squat": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"57\" cy=\"10\" r=\"6\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"57;52;52;57;57\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"10;17;17;10;10\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M57,16 L57,31\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M57,16 L57,31;M52,23 L43,34;M52,23 L43,34;M57,16 L57,31;M57,16 L57,31\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M57,31 L56,40\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M57,31 L56,40;M43,34 L58,38;M43,34 L58,38;M57,31 L56,40;M57,31 L56,40\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M56,40 L56,50\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M56,40 L56,50;M58,38 L56,50;M58,38 L56,50;M56,40 L56,50;M56,40 L56,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M57,20 L65,24\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M57,20 L65,24;M50,27 L66,29;M50,27 L66,29;M57,20 L65,24;M57,20 L65,24\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "pushup": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"70\" cy=\"23\" r=\"5.5\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"70;70;70;70;70\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"23;33;33;23;23\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M65,26 L45,33 L25,40\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M65,26 L45,33 L25,40;M65,36 L45,41 L25,45;M65,36 L45,41 L25,45;M65,26 L45,33 L25,40;M65,26 L45,33 L25,40\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M63,27 L63,38 L63,50\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M63,27 L63,38 L63,50;M63,37 L54,44 L63,50;M63,37 L54,44 L63,50;M63,27 L63,38 L63,50;M63,27 L63,38 L63,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M25,40 L20,45 L15,50\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M25,40 L20,45 L15,50;M25,45 L20,47 L15,50;M25,45 L20,47 L15,50;M25,40 L20,45 L15,50;M25,40 L20,45 L15,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "hiplift": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"13\" cy=\"45\" r=\"5\" fill=\"#26364a\" stroke=\"none\"/><path d=\"M19,46 L40,46\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M19,46 L40,46;M19,46 L42,32;M19,46 L42,32;M19,46 L40,46;M19,46 L40,46\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M40,46 L54,36\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M40,46 L54,36;M42,32 L54,36;M42,32 L54,36;M40,46 L54,36;M40,46 L54,36\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M54,36 L57,50\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M54,36 L57,50;M54,36 L57,50;M54,36 L57,50;M54,36 L57,50;M54,36 L57,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "mountain": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"72\" cy=\"24\" r=\"5.5\" fill=\"#26364a\" stroke=\"none\"/><path d=\"M66,27 L47,33 L28,39\" stroke=\"#26364a\" stroke-width=\"4.2\"/><path d=\"M64,29 L64,50\" stroke=\"#26364a\" stroke-width=\"3.2\"/><path d=\"M28,40 L21,45 L16,50\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M28,40 L21,45 L16,50;M28,40 L42,44 L44,34;M28,40 L21,45 L16,50\" dur=\"0.9s\" repeatCount=\"indefinite\" keyTimes=\"0;0.5;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1\"/></path><path d=\"M30,40 L44,44 L46,34\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M30,40 L44,44 L46,34;M30,40 L23,45 L18,50;M30,40 L44,44 L46,34\" dur=\"0.9s\" repeatCount=\"indefinite\" keyTimes=\"0;0.5;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;.45 0 .55 1\"/></path></svg>", "plank": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"72\" cy=\"32\" r=\"5.5\" fill=\"#26364a\" stroke=\"none\"/><path d=\"M66,35 L44,39 L22,43\" stroke=\"#26364a\" stroke-width=\"4.2\"/><path d=\"M64,36 L60,50\" stroke=\"#26364a\" stroke-width=\"3.2\"/><path d=\"M60,50 L72,50\" stroke=\"#26364a\" stroke-width=\"3.2\"/><path d=\"M22,43 L17,47 L12,50\" stroke=\"#26364a\" stroke-width=\"3.2\"/></svg>", "split": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"46\" cy=\"10\" r=\"6\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"46;46;46;46;46\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"10;18;18;10;10\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M46,16 L46,30\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M46,16 L46,30;M46,24 L46,35;M46,24 L46,35;M46,16 L46,30;M46,16 L46,30\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M46,30 L58,40 L58,50\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M46,30 L58,40 L58,50;M46,35 L60,42 L60,50;M46,35 L60,42 L60,50;M46,30 L58,40 L58,50;M46,30 L58,40 L58,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M46,30 L34,40 L30,50\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M46,30 L34,40 L30,50;M46,35 L37,46 L31,50;M46,35 L37,46 L31,50;M46,30 L34,40 L30,50;M46,30 L34,40 L30,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "row": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"66\" cy=\"45\" r=\"5\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"66;64;64;66;66\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"45;37;37;45;45\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M61,46 L44,47\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M61,46 L44,47;M59,39 L44,46;M59,39 L44,46;M61,46 L44,47;M61,46 L44,47\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M44,47 L28,48 L14,49\" stroke=\"#26364a\" stroke-width=\"3.2\"/><path d=\"M60,45 L70,45 L80,46\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M60,45 L70,45 L80,46;M58,40 L52,44 L46,40;M58,40 L52,44 L46,40;M60,45 L70,45 L80,46;M60,45 L70,45 L80,46\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "hinge": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"52\" cy=\"11\" r=\"6\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"52;30;30;52;52\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"11;19;19;11;11\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M52,17 L52,30\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M52,17 L52,30;M35,22 L58,29;M35,22 L58,29;M52,17 L52,30;M52,17 L52,30\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M52,30 L52,50\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M52,30 L52,50;M58,29 L58,50;M58,29 L58,50;M52,30 L52,50;M52,30 L52,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "pike": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"31\" cy=\"40\" r=\"5.5\" fill=\"#26364a\" stroke=\"none\"><animate attributeName=\"cx\" values=\"31;27;27;31;31\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/><animate attributeName=\"cy\" values=\"40;46;46;40;40\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></circle><path d=\"M50,14 L39,32 L28,50\" stroke=\"#c0592c\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M50,14 L39,32 L28,50;M50,18 L36,33 L28,50;M50,18 L36,33 L28,50;M50,14 L39,32 L28,50;M50,14 L39,32 L28,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M50,14 L61,32 L72,50\" stroke=\"#26364a\" stroke-width=\"4.2\"><animate attributeName=\"d\" values=\"M50,14 L61,32 L72,50;M50,18 L61,34 L72,50;M50,18 L61,34 L72,50;M50,14 L61,32 L72,50;M50,14 L61,32 L72,50\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>", "deadbug": "<svg viewBox=\"10 3 74 50\" fill=\"none\" stroke=\"#26364a\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6,50 H84\" stroke=\"#c7cfd8\" stroke-width=\"3.2\"/><circle cx=\"22\" cy=\"44\" r=\"5\" fill=\"#26364a\" stroke=\"none\"/><path d=\"M28,44 L58,44\" stroke=\"#c0592c\" stroke-width=\"4.2\"/><path d=\"M40,44 L40,34 L40,26\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M40,44 L40,34 L40,26;M40,44 L31,37 L23,31;M40,44 L31,37 L23,31;M40,44 L40,34 L40,26;M40,44 L40,34 L40,26\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path><path d=\"M58,44 L58,32 L70,32\" stroke=\"#26364a\" stroke-width=\"3.2\"><animate attributeName=\"d\" values=\"M58,44 L58,32 L70,32;M58,44 L68,44 L79,45;M58,44 L68,44 L79,45;M58,44 L58,32 L70,32;M58,44 L58,32 L70,32\" dur=\"3.4s\" repeatCount=\"indefinite\" keyTimes=\"0;0.45;0.6;0.8;1\" calcMode=\"spline\" keySplines=\".45 0 .55 1;0 0 1 1;.45 0 .55 1;0 0 1 1\"/></path></svg>"};
+"use strict";
+const $=id=>document.getElementById(id);
+const KEY="kintore-log-v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{hist:[]}}catch(e){return{hist:[]}}};
+const save=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate());};
+const fmtD=s=>s.slice(5).replace("-","/");
+function weekCount(hist){ // 月曜はじまりの今週
+  const now=new Date(); const mon=new Date(now);
+  mon.setDate(now.getDate()-((now.getDay()+6)%7)); mon.setHours(0,0,0,0);
+  return hist.filter(h=>new Date(h.d+"T12:00")>=mon).length;
+}
+let AC=null;
+function beep(n){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();
+    o.connect(g); g.connect(AC.destination); o.frequency.value=i===n-1?1180:880;
+    const t=AC.currentTime+i*.22; g.gain.setValueAtTime(.18,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.18); o.start(t); o.stop(t+.2);}}catch(e){}}
+let wl=null;
+async function lockOn(){try{wl=await navigator.wakeLock.request("screen")}catch(e){}}
+function lockOff(){try{wl&&wl.release()}catch(e){} wl=null;}
+
+let routine="A", rounds=2, plan=[], step=0, timer=null;
+
+function refreshHome(){
+  const d=load(), h=d.hist, last=h[h.length-1];
+  $("st-last").innerHTML=last?fmtD(last.d)+"<small>（"+last.r+"）</small>":"—";
+  $("st-week").innerHTML=weekCount(h)+"<small>／2回</small>";
+  $("st-total").innerHTML=h.length+"<small>回</small>";
+  const rec=last&&last.r==="A"?"B":"A";
+  routine=rec;
+  ["A","B"].forEach(r=>{
+    const b=$("rt"+r); b.classList.toggle("on",r===routine);
+    b.querySelector(".rec").hidden=r!==rec;
+  });
+  [2,3].forEach(n=>$("rd"+n).classList.toggle("on",n===rounds));
+}
+function pick(r){routine=r;["A","B"].forEach(x=>$("rt"+x).classList.toggle("on",x===routine));}
+function pickR(n){rounds=n;[2,3].forEach(x=>$("rd"+x).classList.toggle("on",x===rounds));}
+
+function buildPlan(){
+  plan=[{t:"timer",secs:180,label:"じゅんび",sub:"足踏み・肩回し・股関節回し",fig:null}];
+  const list=ORDER[routine];
+  for(let r=1;r<=rounds;r++){
+    list.forEach((id,i)=>{
+      plan.push({t:"ex",id:id,round:r,idx:i});
+      if(i<list.length-1) plan.push({t:"timer",secs:40,label:"やすみ",sub:null,next:list[i+1]});
+    });
+    if(r<rounds) plan.push({t:"timer",secs:120,label:"周のやすみ",sub:"水を飲む",next:list[0]});
+  }
+  plan.push({t:"timer",secs:180,label:"ローラー",sub:"①もも前 ②お尻 ③背中（各20〜30秒・腰には当てない）",fig:null});
+  plan.push({t:"done"});
+}
+function start(){buildPlan(); step=0; $("home").hidden=true; $("list").hidden=true;
+  $("session").hidden=false; lockOn(); show();}
+function quit(){if(!confirm("中断してホームに戻る？"))return; stopTimer(); lockOff();
+  $("session").hidden=true; $("home").hidden=false; $("list").hidden=false; refreshHome();}
+function stopTimer(){if(timer){clearInterval(timer); timer=null;}}
+
+function dots(){
+  const exs=plan.filter(p=>p.t==="ex"), cur=plan[step];
+  let now=-1;
+  if(cur.t==="ex") now=exs.indexOf(cur);
+  else{for(let i=step;i<plan.length;i++) if(plan[i].t==="ex"){now=exs.indexOf(plan[i])-0.5;break;}}
+  $("dots").innerHTML=exs.map((e,i)=>{
+    const c=now>=0&&i<Math.ceil(now)?(i<now?"done":"now"):(i===now?"now":"");
+    return '<i class="'+c+'"></i>';}).join("");
+}
+function whereText(){
+  const cur=plan[step];
+  if(cur.t==="ex"||cur.next!==undefined){
+    const r=cur.round||((plan[step+1]&&plan[step+1].round)||1);
+    return "<b>"+routine+"</b> ルーティン ・ "+r+"周目／"+rounds+"周";
+  }
+  return "<b>"+routine+"</b> ルーティン";
+}
+function show(){
+  stopTimer(); dots(); $("where").innerHTML=whereText();
+  const cur=plan[step], st=$("stage");
+  if(cur.t==="done"){finish(); return;}
+  if(cur.t==="ex"){
+    const e=EXD[cur.id];
+    st.innerHTML='<div class="figbox">'+SVGS[cur.id]+'</div>'
+      +'<h2>'+e.name+'</h2><div class="vol">'+e.vol+'</div>'
+      +'<div class="cue">'+e.cue+'</div>'
+      +(e.secs?'<button class="big" id="go">▶ '+e.secs+'秒 スタート</button>'
+               +'<button class="ghostbtn" id="skip">きょうは とばす ▶</button>'
+              :'<button class="big" id="go">できた ▶ つぎへ</button>');
+    $("go").onclick=()=>{ if(e.secs){runExTimer(e.secs);} else {step++; show();} };
+    if(e.secs) $("skip").onclick=()=>{stopTimer(); step++; show();};
+  }else{ // timer
+    st.innerHTML='<h2>'+cur.label+'</h2>'
+      +'<div class="ring"><svg viewBox="0 0 100 100">'
+      +'<circle cx="50" cy="50" r="44" stroke="#e6ebef" stroke-width="8" fill="none"/>'
+      +'<circle id="rg" cx="50" cy="50" r="44" stroke="#c0592c" stroke-width="8" fill="none" stroke-linecap="round"/>'
+      +'</svg><div class="t"><b id="tt"></b><span>のこり</span></div></div>'
+      +(cur.sub?'<p class="cue" style="text-align:center">'+cur.sub+'</p>':"")
+      +(cur.next?'<p class="next">つぎは <b>'+EXD[cur.next].name+'</b></p>'
+                 +'<div class="mini">'+SVGS[cur.next]+'</div>':"")
+      +'<button class="ghostbtn" id="skip">とばす ▶</button>';
+    $("skip").onclick=()=>{stopTimer(); step++; show();};
+    runRing(cur.secs,()=>{beep(2); step++; show();});
+  }
+}
+function runRing(total,onEnd){
+  const C=2*Math.PI*44, rg=$("rg"), tt=$("tt");
+  let left=total;
+  const paint=()=>{tt.textContent=left>=60?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):left;
+    rg.style.strokeDasharray=C; rg.style.strokeDashoffset=C*(1-left/total);};
+  paint();
+  timer=setInterval(()=>{left--; if(left<=0){stopTimer(); tt.textContent=0; onEnd(); return;} paint();},1000);
+}
+function runExTimer(total){
+  const btn=$("go"); btn.disabled=true; let left=total;
+  const paint=()=>{const pct=100*(total-left)/total;
+    btn.style.background="linear-gradient(90deg,#c0592c "+pct+"%,#26364a "+pct+"%)";
+    btn.textContent="のこり "+left+" 秒";};
+  paint();
+  timer=setInterval(()=>{left--;
+    if(left<=0){stopTimer(); beep(2); step++; show(); return;}
+    paint();},1000);
+}
+function finish(){
+  stopTimer(); lockOff();
+  const d=load(); d.hist.push({d:today(),r:routine}); save(d);
+  const wk=weekCount(d.hist);
+  $("stage").innerHTML='<div class="donebox"><div class="mark">🎉</div>'
+    +'<h2>おつかれさま！</h2>'
+    +'<p>きょうの '+routine+' ルーティンを記録した。<br>今週 <b>'+wk+'／2回</b>・累計 <b>'+d.hist.length+'回</b></p>'
+    +'<p style="margin-top:8px">つぎは <b>'+(routine==="A"?"B":"A")+'</b> ルーティン（中2日あける）</p>'
+    +'<button class="big" id="bk">ホームにもどる</button></div>';
+  $("dots").innerHTML=""; $("where").innerHTML="かんりょう";
+  $("bk").onclick=()=>{$("session").hidden=true; $("home").hidden=false; $("list").hidden=false; refreshHome();};
+}
+window.addEventListener("DOMContentLoaded",()=>{
+  $("rtA").onclick=()=>pick("A"); $("rtB").onclick=()=>pick("B");
+  $("rd2").onclick=()=>pickR(2); $("rd3").onclick=()=>pickR(3);
+  $("start").onclick=start; $("quit").onclick=e=>{e.preventDefault(); quit();};
+  refreshHome();
+});
+</script></body></html>
